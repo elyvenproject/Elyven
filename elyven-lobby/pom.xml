@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ============================================================= -->
+    <!-- Identite du projet (coordonnees Maven)                        -->
+    <!--   groupId    : ton "espace de noms" (souvent un domaine inverse) -->
+    <!--   artifactId : le nom du module                                 -->
+    <!--   version    : la version de TON plugin                         -->
+    <!-- ============================================================= -->
+    <groupId>fr.elyven</groupId>
+    <artifactId>elyven-lobby</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>ElyvenLobby</name>
+    <description>Plugin du lobby principal du reseau Elyven (Minecraft 1.8.8)</description>
+
+    <properties>
+        <!-- Encodage des sources : UTF-8 pour eviter les soucis d'accents. -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- On COMPILE en Java 8, car Spigot 1.8.8 tourne sous Java 8. -->
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <!-- ========================================================= -->
+        <!-- L'API de Spigot 1.8.8.                                      -->
+        <!-- Elle N'EST PAS sur un depot public : c'est BuildTools qui   -->
+        <!-- l'installe dans ton depot Maven LOCAL (~/.m2) quand tu      -->
+        <!-- construis Spigot. => Lance BuildTools AVANT de compiler.    -->
+        <!--                                                             -->
+        <!-- scope "provided" : l'API est fournie par le serveur a       -->
+        <!-- l'execution, donc on ne l'inclut PAS dans notre .jar.       -->
+        <!-- ========================================================= -->
+        <dependency>
+            <groupId>org.spigotmc</groupId>
+            <artifactId>spigot-api</artifactId>
+            <version>1.8.8-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <!-- Nom du .jar produit : "ElyvenLobby.jar" (sans le numero de version). -->
+        <finalName>${project.name}</finalName>
+
+        <plugins>
+            <!-- Le plugin qui compile le code Java en respectant Java 8. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.8.1</version>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                </configuration>
+            </plugin>
+        </plugins>
+
+        <!-- Permet d'utiliser des variables (ex: la version) dans plugin.yml plus tard. -->
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+            </resource>
+        </resources>
+    </build>
+
+</project>

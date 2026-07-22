@@ -1,0 +1,3 @@
+# Ce dossier accueillera le code Java du plugin (ex: fr/elyven/lobby/...).
+# Fichier vide de "marquage" : Git ne versionne pas les dossiers vides.
+# Il sera supprime des qu'on ajoutera notre premiere classe Java (etape 1).

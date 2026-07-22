@@ -1,0 +1,29 @@
+# ===== Serveurs de test & outils (binaires, NON versionnes) =====
+# On ne versionne jamais Spigot/BungeeCord ni les mondes : chacun les
+# reconstruit/telecharge localement (raisons legales + fichiers lourds).
+/servers/
+/tools/
+
+# ===== Sorties de compilation Maven =====
+target/
+
+# ===== IntelliJ IDEA =====
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# ===== Eclipse / VS Code (au cas ou) =====
+.classpath
+.project
+.settings/
+bin/
+.vscode/
+
+# ===== Divers OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Logs =====
+*.log

@@ -1,0 +1,3 @@
+# Ce dossier accueillera les ressources du plugin (ex: plugin.yml, config.yml).
+# Fichier vide de "marquage" : Git ne versionne pas les dossiers vides.
+# Il sera supprime des qu'on ajoutera notre premier fichier (etape 1).
