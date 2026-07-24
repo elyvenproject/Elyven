@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echidna // Valorant Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">VLR</span>
+    <span class="brand-title">ECHIDNA // TRACKER</span>
+  </div>
+  <div class="topbar-actions">
+    <button id="refreshBtn" class="icon-btn" title="Rafraîchir">⟳</button>
+    <button id="settingsBtn" class="icon-btn" title="Paramètres">⚙</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <section id="statusBar" class="status-bar hidden"></section>
+
+  <section class="player-card card">
+    <img id="playerCardImg" class="player-avatar" alt="Card" src="">
+    <div class="player-info">
+      <div class="player-name">
+        <span id="playerName">Echidna</span><span class="player-tag">#<span id="playerTag">avar</span></span>
+      </div>
+      <div class="player-meta">
+        <span id="playerLevel">Niveau —</span>
+        <span class="dot">•</span>
+        <span id="playerRegion">EU</span>
+      </div>
+    </div>
+    <div class="rank-block">
+      <img id="rankIcon" class="rank-icon" alt="Rank" src="">
+      <div class="rank-text">
+        <div id="rankName">—</div>
+        <div id="rankRR" class="rank-rr">— RR</div>
+      </div>
+    </div>
+    <div class="rank-block peak-block">
+      <img id="peakRankIcon" class="rank-icon" alt="Peak Rank" src="">
+      <div class="rank-text">
+        <div class="peak-label">Peak</div>
+        <div id="peakRankName">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <div class="stat-tile card">
+      <div class="stat-value" id="statMatches">—</div>
+      <div class="stat-label">Matchs analysés</div>
+    </div>
+    <div class="stat-tile card">
+      <div class="stat-value" id="statWinrate">—</div>
+      <div class="stat-label">Winrate</div>
+    </div>
+    <div class="stat-tile card">
+      <div class="stat-value" id="statKD">—</div>
+      <div class="stat-label">K/D</div>
+    </div>
+    <div class="stat-tile card">
+      <div class="stat-value" id="statACS">—</div>
+      <div class="stat-label">ACS moyen</div>
+    </div>
+    <div class="stat-tile card">
+      <div class="stat-value" id="statHS">—</div>
+      <div class="stat-label">Headshot %</div>
+    </div>
+  </section>
+
+  <section class="matches-section">
+    <div class="section-header">
+      <h2>Historique des parties</h2>
+      <label class="mode-filter">
+        Mode :
+        <select id="modeFilter">
+          <option value="">Tous</option>
+          <option value="competitive">Compétitif</option>
+          <option value="unrated">Non classé</option>
+          <option value="deathmatch">Deathmatch</option>
+          <option value="spikerush">Spike Rush</option>
+        </select>
+      </label>
+    </div>
+    <div id="matchList" class="match-list"></div>
+  </section>
+
+</main>
+
+<div id="settingsModal" class="modal hidden">
+  <div class="modal-content card">
+    <h2>Paramètres</h2>
+
+    <label class="field">
+      <span>Clé API HenrikDev</span>
+      <input id="apiKeyInput" type="password" placeholder="Colle ta clé ici (HDEV-...)">
+    </label>
+    <p class="hint">
+      Gratuite sur <a href="https://docs.henrikdev.xyz" target="_blank" rel="noopener">docs.henrikdev.xyz</a>.
+      Stockée uniquement dans ton navigateur (localStorage), jamais envoyée ailleurs qu'à l'API HenrikDev.
+    </p>
+
+    <label class="field">
+      <span>Pseudo Riot</span>
+      <input id="nameInput" type="text" value="Echidna">
+    </label>
+    <label class="field">
+      <span>Tag (sans #)</span>
+      <input id="tagInput" type="text" value="avar">
+    </label>
+    <label class="field">
+      <span>Région</span>
+      <select id="regionInput">
+        <option value="eu">EU</option>
+        <option value="na">NA</option>
+        <option value="ap">AP</option>
+        <option value="kr">KR</option>
+        <option value="latam">LATAM</option>
+        <option value="br">BR</option>
+      </select>
+    </label>
+
+    <label class="field checkbox-field">
+      <input id="debugToggle" type="checkbox">
+      <span>Mode debug (afficher le JSON brut des réponses API)</span>
+    </label>
+
+    <div class="modal-actions">
+      <button id="saveSettingsBtn" class="btn-primary">Enregistrer &amp; rafraîchir</button>
+      <button id="closeSettingsBtn" class="btn-secondary">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<div id="debugPanel" class="debug-panel hidden">
+  <div class="debug-header">
+    <span>Debug JSON</span>
+    <button id="closeDebugBtn" class="icon-btn">✕</button>
+  </div>
+  <pre id="debugContent"></pre>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
